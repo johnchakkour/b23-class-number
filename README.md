@@ -8,8 +8,6 @@ $B_{23,1}$ is the first layer of the cyclotomic $`\mathbb{Z}_{23}`$-extension of
 
 The proof consists of a certificate [`certificate/b23.certificate.txt`](certificate/b23.certificate.txt) and a verifier [`verify/verify_certificate.py`](verify/verify_certificate.py) that checks the certificate and completes the argument below.
 
-The C code in this repository was written with the help of Claude Opus 5.5.
-
 ## Checking the proof
 
 ```bash
@@ -131,7 +129,7 @@ Both programs have self-tests (`./bp1_norm_search --selftest 13`, `python3 searc
 
 To cite this work, use GitHub's "Cite this repository" button, which reads [`CITATION.cff`](CITATION.cff). The code and data are released under the [MIT License](LICENSE).
 
-The computations were run on the Trillium cluster of SciNet and the Digital Research Alliance of Canada. The code was written with the help of an AI assistant (Claude, Anthropic).
+The computations were run on the Trillium cluster (SciNet/Digital Research Alliance of Canada). The code was written with the help of Claude Opus 5.5.
 
 ---
 
