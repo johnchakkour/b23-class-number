@@ -2,11 +2,11 @@
 
 [![verify](https://github.com/johnchakkour/b23-class-number/actions/workflows/verify.yml/badge.svg)](https://github.com/johnchakkour/b23-class-number/actions/workflows/verify.yml)
 
-This repository contains an unconditional proof (not assuming the Generalized Riemann Hypothesis) that the number field $B_{23,1}$ has class number 1.
+This repository contains an unconditional proof (not assuming GRH) that the number field $B_{23,1}$ has class number 1.
 
-$B_{23,1}$ is the first layer of the cyclotomic $`\mathbb{Z}_{23}`$-extension of $\mathbb{Q}$: the unique subfield of degree 23 of $\mathbb{Q}(\zeta_{529})$, where $529 = 23^2$. That its class number is 1 was previously known under GRH; Table 1 of Miller [2] attributes this to Coates, Liang and Mihăilescu (2012).
+$B_{23,1}$ is the first layer of the cyclotomic $`\mathbb{Z}_{23}`$-extension of $\mathbb{Q}$: the unique subfield of degree 23 of $\mathbb{Q}(\zeta_{529})$, where $529 = 23^2$. Its class number was previously known to be 1 assuming GRH; see Table 1 of Miller [2].
 
-The proof consists of a **certificate**, [`certificate/b23.certificate.txt`](certificate/b23.certificate.txt), and a **verifier**, [`verify/verify_certificate.py`](verify/verify_certificate.py), which checks the certificate and completes the argument below. The verifier uses only exact integer arithmetic and interval arithmetic.
+The proof consists of a certificate [`certificate/b23.certificate.txt`](certificate/b23.certificate.txt) and a verifier [`verify/verify_certificate.py`](verify/verify_certificate.py) that checks the certificate and completes the argument below.
 
 The C code in this repository was written with the help of Claude Opus 5.5.
 
@@ -17,7 +17,7 @@ pip install python-flint
 python3 verify/verify_certificate.py certificate/b23.certificate.txt
 ```
 
-This takes about 20 seconds on a laptop. The output is
+The output is
 
 ```
 B_{23,1}: conductor 529, primitive root g = 5, 99222 certificate rows
@@ -40,7 +40,7 @@ VERDICT: PASS -- h(B_{23,1}) = 1
 
 Let $K = B_{23,1}$ and $h$ the class number of $K$. $K$ is totally real and cyclic of degree 23 over $\mathbb{Q}$, with discriminant $23^{44}$.
 
-**Step 1: principal prime ideals.** A prime $q$ splits completely in $K$ exactly when $q^{22} \equiv 1 \pmod{529}$. Note that every other prime except 23 is inert. Take a split prime $q$. If an algebraic integer $\alpha \in K$ has $N(\alpha) = \pm q$, then $(\alpha)$ is a prime ideal above $q$, so that ideal is principal. Since $K/\mathbb{Q}$ is Galois, every prime ideal above $q$ is principal.
+_Step 1_: A prime $q$ splits completely in $K$ exactly when $q^{22} \equiv 1 \pmod{529}$ (note that every other prime except 23 is inert). Take a split prime $q$. If an algebraic integer $\alpha \in K$ has $N(\alpha) = \pm q$, then $(\alpha)$ is a prime ideal above $q$, so that ideal is principal. Since $K/\mathbb{Q}$ is Galois, every prime ideal above $q$ is principal.
 
 More generally, it is enough that $N(\alpha)$ is $\pm q$ times primes whose prime ideals are already known to be principal:
 
@@ -48,7 +48,7 @@ More generally, it is enough that $N(\alpha)$ is $\pm q$ times primes whose prim
 - inert primes $\ell$, for which $(\ell)$ is itself prime;
 - split primes certified elsewhere in the certificate.
 
-**Step 2: an upper bound.** Lemma 3.1 of Miller [1] turns a set $S$ of such primes into a bound on $h$. Let $c > 0$, $F(x) = e^{-(x/c)^2}/\cosh(x/2)$, and
+_Step 2_: Lemma 3.1 of Miller [1] turns a set $S$ of such primes into a bound on $h$. Let $c > 0$, $F(x) = e^{-(x/c)^2}/\cosh(x/2)$, and
 
 ```math
 B = \frac{\pi}{2} + \gamma + \log 8\pi - \log \mathrm{rd}_K
@@ -56,9 +56,9 @@ B = \frac{\pi}{2} + \gamma + \log 8\pi - \log \mathrm{rd}_K
   + 2\sum_{q \in S}\sum_{m \ge 1} \frac{\log q}{q^{m/2}}\, F(m \log q),
 ```
 
-where $\mathrm{rd}_K = 23^{44/23}$ is the root discriminant. If $B > 0$, then $h < 2c\sqrt{\pi}/(23B)$. With the 99,222 primes of the certificate and $c = 50$, this gives $h < 37.72$.
+where $\mathrm{rd}_K = 23^{44/23}$ is the root discriminant of $K$. If $B > 0$, then $h < 2c\sqrt{\pi}/(23B)$. With the 99,222 primes of the certificate and $c = 50$, this gives $h < 37.72$.
 
-**Step 3: the possible values of $h$.** 23 does not divide $h$ (Iwasawa [3]). If a prime $\ell \ne 23$ divides $h$, then so does $\ell^f$, where $f$ is the order of $\ell$ modulo 23 (Masley's Rank Theorem [4]). The smallest such $\ell^f$ is $47$. So $h > 1$ would force $h \ge 47$, which contradicts $h < 37.72$. Hence $h = 1$.
+_Step 3_: By Iwasawa [3], 23 does not divide $h$. If a prime $\ell \neq 23$ divides $h$, then so does $\ell^f$, where $f$ is the order of $\ell$ modulo 23 (Masley's Rank Theorem [4]). The smallest such $\ell^f$ is $47$. So $h > 1$ would force $h \geq 47$, which contradicts $h < 37.72$. Hence $h = 1$.
 
 ## The certificate
 
@@ -80,10 +80,10 @@ states that $\alpha = b_1 - b_2 - b_3 - b_5 + b_8 - b_9 + b_{10} + b_{13}$ has n
 
 Rows of kind `P` have norm $\pm q$; rows of kind `Q` use the other factors as in Step 1. The certificate contains the 99,167 split primes below $5 \cdot 10^7$ that the search certified, and 55 larger primes on which their rows depend.
 
-For each row, the verifier computes the norm exactly, as the determinant of the integer matrix of multiplication by $\alpha$. It then checks:
+For each row, the verifier computes the norm exactly, as the determinant of the integer matrix of multiplication by $\alpha$. It then checks
 
-- that every factor is prime and splits or is inert as required;
-- that $q$ occurs exactly once;
+- that every factor is prime and splits or is inert as required
+- that $q$ occurs exactly once
 - that every dependency is certified, with no circular chains.
 
 Before checking any rows, it checks that the discriminant of the basis is exactly $23^{44}$.
