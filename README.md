@@ -92,7 +92,7 @@ Before checking any rows, it checks that the discriminant of the basis is exactl
 
 The certificate was produced in two steps; the code is in [`search/`](search/).
 
-1. **Search** ([`bp1_norm_search.c`](search/bp1_norm_search.c), C with GMP, OpenMP and optionally MPI). It enumerates all $(3^{23}-1)/2 = 47{,}071{,}589{,}413$ elements $\pm\sum a_j b_j$ with coefficients $a_j \in \{-1, 0, 1\}$, and computes norms exactly by modular arithmetic. It records every element whose norm is a prime, or a product of primes below 65,536 and at most one larger prime, up to $10^{15}$. For each number of nonzero coefficients, the program checks that it covered exactly the expected number of elements (`COVERAGE_OK`).
+1. **Search** ([`bp1_norm_search.c`](search/bp1_norm_search.c), C with GMP, OpenMP and optionally MPI). It enumerates all $(3^{23}-1)/2 = 47{,}071{,}589{,}413$ elements $\pm\sum a_j b_j$ with coefficients $a_j \in \{-1, 0, 1\}$, and computes norms exactly by modular arithmetic. It records every element whose norm is a prime, or a product of primes below 65,536 and at most one larger prime, up to 10¹⁵. For each number of nonzero coefficients, the program checks that it covered exactly the expected number of elements (`COVERAGE_OK`).
 2. **Certify** ([`certify_b23.py`](search/certify_b23.py), Python standard library only). It applies Step 1 to the search output, repeatedly, and writes the certificate. When several elements could certify the same prime, it takes the one with the fewest nonzero coefficients, ties broken by a fixed order. So the certificate depends only on the search results, not on how the search was run.
 
 On the Trillium cluster (Digital Research Alliance of Canada), from the repository root:
