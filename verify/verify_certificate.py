@@ -285,9 +285,9 @@ def selftest():
     check("p = 23: discriminant of the basis is 23^44", d23 == 23 ** 44)
     check("p = 23: N(b_0) = 1 and N(2 b_0) = 2^23",
           norm(T23, [0], [1]) == 1 and norm(T23, [0], [2]) == 2 ** 23)
-    check("p = 23: the README's example row has norm 159719473382177",
-          norm(T23, [0, 1, 3, 5, 7, 12, 15, 17, 18], [1, 1, -1, 1, 1, 1, 1, -1, 1])
-          == 159719473382177)
+    check("p = 23: the README's example row has norm 79918745009447",
+          norm(T23, [1, 2, 3, 5, 8, 9, 10, 13], [1, -1, -1, -1, 1, -1, 1, 1])
+          == 79918745009447)
     check("Rank Theorem threshold for p = 23 is 47", rank_threshold(23) == 47)
     psi12 = 318665857834031151167461                     # = 399165290221 * 798330580441
     try: isprime(psi12); refused = False
